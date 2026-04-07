@@ -5,6 +5,10 @@ import { StepResult } from "./types";
 export async function runTask(input: string) {
   const steps: StepResult[] = [];
 
+if (!agents.planner || !agents.executor || !agents.reviewer){
+    throw new Error("A required agent is not preset")
+}
+
   // 1. Planner
   const planPrompt = `
   ${agents.planner.systemPrompt}

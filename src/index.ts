@@ -6,6 +6,9 @@ app.use(express.json());
 
 app.post("/run-task", async (req, res) => {
   try {
+
+    console.log("Request",req.body)
+
     const { input } = req.body;
 
     const result = await runTask(input);
